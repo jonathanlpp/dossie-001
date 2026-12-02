@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Dossiê Confidencial nº 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f4ecdc; --papel2:#ebe0c8; --tinta:#2a2520; --vermelho:#c0392b;
+    --apagado:#7a6f60; --clipe:#9aa3ab; --verde:#2e7d4f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#3b3530;color:var(--tinta);font-family:Inter,system-ui,sans-serif;
+    background-image:radial-gradient(circle at 20% 10%,#4a423b 0,transparent 50%),radial-gradient(circle at 80% 90%,#2f2a26 0,transparent 50%)}
+  .folha{max-width:880px;margin:32px auto;background:var(--papel);padding:56px 48px 64px;position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+    background-image:repeating-linear-gradient(transparent 0 31px,rgba(120,100,70,.08) 31px 32px)}
+  @media(max-width:600px){.folha{margin:0;padding:40px 20px 48px}}
+  .mono{font-family:"Special Elite",ui-monospace,monospace}
+  .mao{font-family:Caveat,cursive;color:#1f4fa0}
+  h1{font-family:"Special Elite",monospace;font-size:clamp(28px,5vw,44px);margin:6px 0 4px;letter-spacing:1px}
+  h2{font-family:"Special Elite",monospace;font-size:22px;margin:56px 0 16px;border-bottom:2px dashed var(--apagado);padding-bottom:6px}
+  .topo{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--apagado);flex-wrap:wrap}
+  .carimbo{position:absolute;top:40px;right:36px;transform:rotate(12deg);border:4px solid var(--vermelho);color:var(--vermelho);
+    font-family:"Special Elite",monospace;font-size:22px;padding:6px 14px;opacity:.85;letter-spacing:3px;
+    mask-image:radial-gradient(circle,#000 60%,rgba(0,0,0,.6) 100%)}
+  @media(max-width:600px){.carimbo{position:static;display:inline-block;margin-bottom:12px;transform:rotate(-4deg)}}
+  .sub{color:var(--apagado);margin:0 0 24px}
+  .censura{background:var(--tinta);color:var(--tinta);border-radius:2px;padding:0 4px;cursor:pointer;transition:.25s}
+  .censura.on{background:#ffe680;color:var(--tinta)}
+  .btn{font:inherit;font-family:"Special Elite",monospace;font-size:16px;background:var(--tinta);color:var(--papel);
+    border:0;padding:12px 22px;cursor:pointer;border-radius:3px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.claro{background:transparent;color:var(--tinta);border:2px solid var(--tinta)}
+
+  /* ficha técnica */
+  .ficha{display:grid;gap:14px}
+  .linha{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center}
+  @media(max-width:600px){.linha{grid-template-columns:1fr}}
+  .linha b{font-family:"Special Elite",monospace;font-weight:400}
+  .barra{height:18px;background:var(--papel2);border:1.5px solid var(--tinta);position:relative;overflow:visible}
+  .barra i{display:block;height:100%;width:0;background:var(--tinta);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .barra.estoura i{background:var(--vermelho)}
+  .barra small{position:absolute;right:6px;top:0;font-size:12px;font-weight:600;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
+  .alerta{margin:40px 0 0;border:3px solid var(--vermelho);background:#fbe3df;padding:18px 20px;position:relative}
+  .alerta .t{font-family:"Special Elite",monospace;color:var(--vermelho);font-size:20px;margin-bottom:6px}
+  .alerta p{margin:0;line-height:1.5}
+  .nota{font-size:13px;color:var(--apagado);grid-column:2}
+  @media(max-width:600px){.nota{grid-column:1}}
+
+  /* evidências */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
+  .card{perspective:1200px;cursor:pointer;aspect-ratio:3/4}
+  .card .dentro{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+  .card.virada .dentro{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;padding:10px 10px 44px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .card:nth-child(odd) .face{transform:rotate(-1.5deg)} .card:nth-child(even) .face{transform:rotate(1.5deg)}
+  .face img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) contrast(1.03)}
+  .face .leg{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:Caveat,cursive;font-size:22px;color:#333}
+  .face.verso{transform:rotateY(180deg);background:var(--papel2);padding:22px;display:flex;flex-direction:column;justify-content:center}
+  .card:nth-child(odd) .face.verso{transform:rotateY(180deg) rotate(1.5deg)}
+  .card:nth-child(even) .face.verso{transform:rotateY(180deg) rotate(-1.5deg)}
+  .verso h3{font-family:"Special Elite",monospace;margin:0 0 10px;font-size:16px}
+  .verso p{margin:0;line-height:1.45;font-size:14px}
+  .verso .tag{margin-top:14px;font-size:12px;color:var(--vermelho);font-family:"Special Elite",monospace}
+  .clipe{position:absolute;top:-14px;left:50%;width:22px;height:46px;border:3px solid var(--clipe);border-radius:12px;
+    transform:translateX(-50%) rotate(4deg);z-index:3}
+  .dica{color:var(--apagado);font-size:14px;margin-top:-6px}
+
+  /* interrogatório */
+  .pergunta{background:var(--papel2);border-left:4px solid var(--tinta);padding:22px;position:relative;min-height:170px}
+  .pergunta p{font-size:19px;margin:0 0 18px}
+  .botoes{display:flex;gap:14px;flex-wrap:wrap;position:relative;min-height:52px}
+  #nao{position:relative;transition:left .2s,top .2s}
+  .resp{margin-top:14px;font-family:Caveat,cursive;font-size:26px;color:#1f4fa0;min-height:34px}
+
+  /* laudo */
+  .laudo{display:grid;gap:12px}
+  .item{display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(10px);transition:.5s}
+  .item.vis{opacity:1;transform:none}
+  .check{flex:0 0 26px;height:26px;border:2px solid var(--verde);color:var(--verde);display:grid;place-items:center;font-weight:800}
+  .veredito{margin-top:40px;text-align:center;padding:28px;border:3px double var(--tinta)}
+  .veredito .grande{font-family:"Special Elite",monospace;font-size:clamp(22px,4vw,32px);margin:8px 0}
+  .rodape{margin-top:48px;font-size:12px;color:var(--apagado);text-align:center;line-height:1.6}
+
+  .rev{opacity:0;transform:translateY(18px);transition:.7s}
+  .rev.vis{opacity:1;transform:none}
+  #confete{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<canvas id="confete"></canvas>
+<main class="folha">
+  <div class="carimbo">CONFIDENCIAL</div>
+  <div class="topo mono"><span>DOSSIÊ Nº 001/2026</span><span>Departamento de Investigação de Gente Leve</span></div>
+
+  <h1>Relatório Oficial sobre <span class="nome">Ela</span></h1>
+  <p class="sub mono">ASSUNTO: Indivíduo suspeito de provocar sorrisos involuntários e deixar qualquer ambiente consideravelmente mais interessante.</p>
+
+  <p>Após um longo período de observação e coleta de evidências (sempre mantendo a discrição, ou quase isso), este departamento reuniu indícios suficientes para dar início à investigação.</p>
+  <p>A investigada responde por uma série de infrações, entre elas: <span class="censura" title="clique pra revelar">ter o sorriso mais bonito do mundo</span>,
+    <span class="censura" title="clique pra revelar">possuir um olhar capaz de comprometer a concentração de qualquer cidadão</span> e
+    <span class="censura" title="clique pra revelar">apresentar níveis preocupantes de simpatia, beleza e capacidade de conquistar pessoas</span>.</p>
+  <p>O caso segue em andamento, mas a perícia já trabalha com uma hipótese bastante evidente: <span class="censura" title="clique pra revelar">essa moça não é nem um pouco inocente.</span></p>
+  <p class="mao" style="font-size:22px">↑ clica nas tarjas pretas, tá tudo censurado</p>
+
+  <h2>01 · Ficha técnica</h2>
+  <div class="ficha rev">
+    <div class="linha"><b>Sorriso</b><div class="barra estoura" data-v="100"><i></i><small>nível Colgate</small></div></div>
+    <div class="linha"><b>Olhar</b><div class="barra" data-v="93"><i></i><small>43</small></div></div>
+    <div class="linha"><b>Leveza</b><div class="barra" data-v="97"><i></i><small>nível pluma</small></div></div>
+    <div class="linha"><b>Coração</b><div class="barra estoura" data-v="100"><i></i><small>puro</small></div></div>
+    <div class="linha"><b>Mulher gostosa</b><div class="barra estoura" data-v="100"><i></i><small>acima da escala</small></div></div>
+    <div class="linha"><b>Frequência de banho</b><div class="barra" data-v="14"><i></i><small>só aos sábados</small></div></div>
+    <p class="nota">* Informação sobre banho não confirmada. Fonte anônima. Provavelmente mentira. Provavelmente.</p>
+    <div class="linha"><b>Paciência com piada ruim</b><div class="barra" data-v="38"><i></i><small>limitada</small></div></div>
+  </div>
+
+  <div class="alerta rev">
+    <div class="t">⚠ AVISO DE SEGURANÇA</div>
+    <p>Recomenda-se <b>não irritar a investigada</b>. Ela é <b>faixa roxa de jiu-jitsu</b>, certificada e comprovadamente braba de porrada.
+      O departamento não se responsabiliza por estrangulamentos, chaves de braço ou qualquer finalização aplicada em quem discordar dela.</p>
+  </div>
+
+  <h2>02 · Evidências coletadas</h2>
+  <p class="dica">Clique em cada foto para ler o laudo da perícia.</p>
+  <div class="grade rev" id="grade"></div>
+
+  <h2>03 · Interrogatório</h2>
+  <div class="pergunta rev">
+    <p id="perg">Pergunta 1: A investigada admite que é a pessoa mais leve do rolê?</p>
+    <div class="botoes" id="botoes">
+      <button class="btn" id="sim">Sim, admito</button>
+      <button class="btn claro" id="nao">Não</button>
+    </div>
+    <div class="resp" id="resp"></div>
+  </div>
+
+  <h2>04 · Laudo final</h2>
+  <div class="laudo" id="laudo">
+    <div class="item"><div class="check">✓</div><div><b>Pureza:</b> confirmada. Trata todo mundo do mesmo jeito, do garçom ao dono da festa.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Integridade:</b> não negocia. O que fala, faz. Coisa rara hoje em dia.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Leveza:</b> contagiante. Estudos apontam que o mau humor some num raio de 5 metros.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Personalidade:</b> igual à de uma gata. Carinhosa quando quer, some quando quer e ainda acha que é dona do lugar.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Teimosia:</b> nível máximo. Já decidiu que tem razão antes mesmo da discussão começar.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Marra:</b> confirmada. Faz cara de brava, mas a perícia sabe que é só pose.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Beleza:</b> linda pra caralho. Muito gostosa também, mas esse detalhe fica fora dos autos.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Corpo:</b> obra de arte. A perícia precisou analisar as evidências várias vezes, só pra ter certeza.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Mãe:</b> excelente. A Maria Alice tirou a sorte grande.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Periculosidade:</b> alta. Faixa roxa. Não irrite.</div></div>
+    <div class="item"><div class="check">✓</div><div><b>Higiene:</b> em análise. Aguardando o próximo sábado.</div></div>
+  </div>
+
+  <div class="veredito rev">
+    <div class="mono" style="color:var(--apagado)">VEREDITO</div>
+    <div class="grande">CULPADA</div>
+    <div>de causar danos irreversíveis ao meu juízo.</div>
+    <div class="grande" style="margin-top:18px">CULPADA</div>
+    <div>de ser minha maior fraqueza desde muito antes desta investigação.</div>
+    <div style="margin-top:20px"><button class="btn" id="fechar">Arquivar o caso 🎉</button></div>
+  </div>
+
+  <p class="rodape mono">
+    Assim como o One Piece, o banho dela existe. Ninguém nunca viu, mas dizem que aparece aos sábados.<br>
+    Recompensa por informações: 3.000.000.000 de berries.<br>
+    Documento elaborado sob forte influência de uma paixão antiga. As evidências são incontestáveis.<br>
+    Te quero, muié.
+  </p>
+</main>
+
+<script>
+  // troque aqui pelo nome ou apelido dela
+  const NOME = "Biliu";
+  document.querySelectorAll(".nome").forEach(e => e.textContent = NOME);
+
+  const EVIDENCIAS = [
+    ["Evidência #1 · Sorriso suspeito", "sorriso suspeito", "Flagrada sorrindo em ambiente público. Testemunhas afirmam que o ambiente ficou consideravelmente mais agradável após sua chegada. A investigada nega qualquer responsabilidade.", "grau de perigo: altíssimo"],
+    ["Evidência #2 · Olhar comprometedor", "olhar comprometedor", "Selfie registrada sob iluminação rosa. Especialistas identificaram um olhar de quem sabe exatamente o efeito que causa e não pretende interromper o experimento.", "olhar: sob investigação"],
+    ["Evidência #3 · Elegância fora de controle", "elegância fora de controle", "Flagrada em traje noturno e chinelos. A investigada comprova que elegância não depende de salto, mas aparentemente de outros atributos que não serão mencionados no relatório.", "estilo: irrefutável"],
+    ["Evidência #4 · Beleza em condições naturais", "condições naturais", "Registro realizado à luz do dia, sem filtros ou recursos especiais. A perícia tentou encontrar qualquer irregularidade, mas acabou perdendo o foco da investigação.", "resultado: impossível ignorar"],
+    ["Evidência #5 · Brilho acima do permitido", "brilho acima do permitido", "Óculos escuros utilizados às 23h. A hipótese inicial era esconder o olhar, mas a perícia acredita que a verdadeira intenção era disfarçar o excesso de brilho.", "brilho: fora dos padrões"],
+    ["Evidência #6 · Disfarce mal executado", "disfarce mal executado", "Óculos de grau e expressão de intelectualidade. A investigada tentou transmitir seriedade, mas o sorriso comprometeu toda a estratégia.", "disfarce: reprovado"],
+    ["Evidência #7 · Falsa intimidação", "falsa intimidação", "Tentativa de demonstrar uma expressão intimidadora. A perícia identificou uma falha grave: é impossível levar a investigada a sério quando ela sorri.", "ameaça: zero | charme: absurdo"],
+    ["Evidência #8 · Paisagem comprometida", "cachoeira (eu acho)", "Registro feito numa cachoeira. A perícia foi enviada para analisar a paisagem, mas até agora ninguém conseguiu confirmar se havia mesmo uma cachoeira na foto.", "corpo: patrimônio natural"],
+    ["Evidência #9 · Vista privilegiada", "vista privilegiada", "Selfie em área de preservação ambiental. Os peritos concluíram que a natureza ao fundo é linda, mas claramente não é o destaque da imagem. Conclusão técnica do laudo: muito gostosa.", "paisagem: em segundo plano | gostosura: comprovada"],
+    ["Evidência #10 · Periculosidade comprovada", "faixa roxa", "Certificado oficial de faixa roxa de jiu-jitsu. Sorriso de anjo, mão de chumbo. Quem tentou contrariar a investigada ainda está se recuperando.", "risco de finalização: altíssimo"]
+  ];
+  const grade = document.getElementById("grade");
+  EVIDENCIAS.forEach(([titulo, leg, txt, tag], i) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<div class="dentro">
+        <div class="face"><span class="clipe"></span><img src="fotos/${i + 1}.webp" alt="${titulo}" loading="lazy"><div class="leg">${leg}</div></div>
+        <div class="face verso"><h3>${titulo}</h3><p>${txt}</p><div class="tag">${tag.toUpperCase()}</div></div>
+      </div>`;
+    c.onclick = () => c.classList.toggle("virada");
+    grade.appendChild(c);
+  });
+
+  document.querySelectorAll(".censura").forEach(e => e.onclick = () => e.classList.toggle("on"));
+
+  // interrogatório
+  const PERGUNTAS = [
+    ["Pergunta 1: A investigada admite que é a pessoa mais leve do rolê?", "Confissão registrada. Sem mais perguntas... mentira, tem mais."],
+    ["Pergunta 2: Confirma que o banho é só aos sábados?", "A defesa pediu pra não comentar. Anotado mesmo assim."],
+    ["Pergunta 3: Admite que esse sorriso devia ser controlado por lei?", "Caso encerrado. A perícia agradece a colaboração."]
+  ];
+  const ZOEIRAS_NAO = ["Esse botão não funciona.", "Tenta de novo, quem sabe.", "Negar é inútil.", "O sistema não aceita essa resposta.", "Quase... só que não."];
+  let p = 0, fugas = 0;
+  const perg = document.getElementById("perg"), resp = document.getElementById("resp");
+  const nao = document.getElementById("nao"), sim = document.getElementById("sim");
+  function foge() {
+    const box = document.getElementById("botoes").getBoundingClientRect();
+    const maxX = Math.max(0, box.width - nao.offsetWidth - sim.offsetWidth - 20);
+    nao.style.left = Math.random() * maxX + "px";
+    nao.style.top = (Math.random() * 40 - 20) + "px";
+    resp.textContent = ZOEIRAS_NAO[fugas++ % ZOEIRAS_NAO.length];
+  }
+  nao.addEventListener("mouseenter", foge);
+  nao.addEventListener("click", e => { e.preventDefault(); foge(); });
+  sim.onclick = () => {
+    resp.textContent = PERGUNTAS[p][1];
+    p++;
+    if (p < PERGUNTAS.length) {
+      setTimeout(() => { perg.textContent = PERGUNTAS[p][0]; resp.textContent = ""; nao.style.left = nao.style.top = "0px"; }, 1600);
+    } else {
+      sim.disabled = true; nao.style.display = "none"; confete();
+    }
+  };
+
+  // animações ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("vis");
+    e.target.querySelectorAll(".barra").forEach(b => b.querySelector("i").style.width = b.dataset.v + "%");
+    if (e.target.id === "laudo") e.target.querySelectorAll(".item").forEach((it, i) => setTimeout(() => it.classList.add("vis"), i * 350));
+    io.unobserve(e.target);
+  }), { threshold: .2 });
+  document.querySelectorAll(".rev, #laudo").forEach(e => io.observe(e));
+
+  // confete
+  const cv = document.getElementById("confete"), cx = cv.getContext("2d");
+  function confete() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    const cores = ["#c0392b", "#2a2520", "#1f4fa0", "#e8b04b", "#2e7d4f"];
+    const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5,
+      vx: Math.random() * 2 - 1, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, s: 5 + Math.random() * 6, c: cores[Math.random() * 5 | 0] }));
+    let t = 0;
+    (function loop() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(q => { q.x += q.vx; q.y += q.vy; q.r += .1; cx.save(); cx.translate(q.x, q.y); cx.rotate(q.r); cx.fillStyle = q.c; cx.fillRect(-q.s / 2, -q.s / 4, q.s, q.s / 2); cx.restore(); });
+      if (t++ < 260) requestAnimationFrame(loop); else cx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+  document.getElementById("fechar").onclick = confete;
+</script>
+</body>
+</html>
