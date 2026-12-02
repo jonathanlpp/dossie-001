@@ -55,9 +55,9 @@
   /* evidências */
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
   .card{perspective:1200px;cursor:pointer;aspect-ratio:3/4}
-  .card .dentro{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+  .card .dentro{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
   .card.virada .dentro{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;padding:10px 10px 44px;
+  .face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;padding:10px 10px 44px;
     box-shadow:0 6px 18px rgba(0,0,0,.25)}
   .card:nth-child(odd) .face{transform:rotate(-1.5deg)} .card:nth-child(even) .face{transform:rotate(1.5deg)}
   .face img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) contrast(1.03)}
@@ -240,14 +240,8 @@
     e.target.querySelectorAll(".barra").forEach(b => b.querySelector("i").style.width = b.dataset.v + "%");
     if (e.target.id === "laudo") e.target.querySelectorAll(".item").forEach((it, i) => setTimeout(() => it.classList.add("vis"), i * 350));
     io.unobserve(e.target);
-  }), { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+  }), { threshold: .2 });
   document.querySelectorAll(".rev, #laudo").forEach(e => io.observe(e));
-  // segurança: se algo não aparecer em 4s, mostra tudo
-  setTimeout(() => document.querySelectorAll(".rev, #laudo").forEach(e => {
-    e.classList.add("vis");
-    e.querySelectorAll(".barra").forEach(b => b.querySelector("i").style.width = b.dataset.v + "%");
-    e.querySelectorAll(".item").forEach(it => it.classList.add("vis"));
-  }), 4000);
 
   // confete
   const cv = document.getElementById("confete"), cx = cv.getContext("2d");
